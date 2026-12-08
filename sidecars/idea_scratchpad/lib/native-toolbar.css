@@ -1,0 +1,40 @@
+:host {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  -webkit-app-region: no-drag;
+  --quick-fg: var(--foreground, light-dark(#24242a, #ececf0));
+  --quick-muted: var(--muted-foreground, light-dark(#666672, #aaaab4));
+  --quick-card: var(--card, light-dark(#fff, #19191d));
+  --quick-hover: var(--secondary, light-dark(#eeeef2, #2a2a31));
+  --quick-border: var(--border, light-dark(#dedee5, #36363e));
+}
+
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--ring, var(--quick-muted)); outline-offset: 2px; }
+.trigger {
+  display: grid; place-items: center; padding: 0; width: 32px; height: 32px;
+  border: 0; border-radius: 7px; background: transparent; color: var(--quick-muted);
+}
+.trigger:hover, .trigger[aria-expanded="true"] { color: var(--quick-fg); background: var(--quick-hover); }
+.trigger svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+
+[popover] {
+  box-sizing: border-box; position: fixed; inset: var(--sp-top) var(--sp-right) auto auto; margin: 0;
+  width: var(--sp-width); max-height: calc(100dvh - var(--sp-top) - 8px);
+  overflow: auto; padding: 12px; border: 1px solid var(--quick-border); border-radius: 12px;
+  color: var(--quick-fg); background: var(--quick-card); box-shadow: 0 10px 32px #0004;
+  font: inherit;
+}
+h2 { margin: 0 0 9px; font-size: 13px; font-weight: var(--agy-fw-semibold, 600); }
+textarea {
+  box-sizing: border-box; display: block; width: 100%; min-height: 92px; padding: 8px 9px;
+  resize: vertical; border: 1px solid var(--quick-border); border-radius: 8px;
+  background: var(--background, var(--quick-card)); font-size: 13px; line-height: 1.5;
+}
+textarea::placeholder { color: var(--quick-muted); opacity: 1; }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+[role="status"] { color: var(--quick-muted); font-size: 11px; overflow-wrap: anywhere; }
+.save { flex: none; padding: 5px 10px; border: 1px solid var(--quick-border); border-radius: 7px; background: var(--quick-hover); font-size: 12px; }

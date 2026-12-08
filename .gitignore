@@ -1,0 +1,12 @@
+node_modules/
+mcp/
+.env
+.env.*
+*.log
+*.tmp
+.update-in-progress
+notes.json
+notes.json.lock
+notes.corrupt.*.json
+.DS_Store
+Thumbs.db

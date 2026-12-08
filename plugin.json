@@ -1,0 +1,7 @@
+{
+  "name": "idea-scratchpad",
+  "displayName": "灵感草稿本",
+  "version": "1.3.0",
+  "description": "随时记录灵光一现的想法与随手草稿的轻量级辅助面板，支持自动保存、下拉筛选、标签管理与一键发送至对话。",
+  "logo": "logo.svg"
+}

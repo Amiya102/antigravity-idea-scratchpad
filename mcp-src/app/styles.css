@@ -1,0 +1,42 @@
+@import "../../sidecars/idea_scratchpad/app/styles.css";
+
+:root[data-layout="global"] {
+  --sp-bg: var(--color-background-primary, var(--scratchpad-bg, #f5f5f0));
+  --sp-surface: var(--color-background-secondary, var(--scratchpad-surface, #fffefa));
+  --sp-surface-2: var(--color-background-tertiary, var(--scratchpad-raised, #eeefea));
+  --sp-text: var(--color-text-primary, var(--scratchpad-text, #202c2a));
+  --sp-muted: var(--color-text-secondary, var(--scratchpad-muted, #50605a));
+  --sp-subtle: var(--color-text-tertiary, var(--sp-muted));
+  --sp-border: var(--color-border-primary, var(--scratchpad-border, #d7ddd7));
+  --sp-border-subtle: var(--color-border-secondary, var(--sp-border));
+  font-family: var(--font-sans, system-ui, "Microsoft YaHei", sans-serif);
+  font-size: 14px;
+}
+
+:root[data-layout="global"][data-theme="dark"] {
+  --scratchpad-bg: #1b201f;
+  --scratchpad-surface: #222926;
+  --scratchpad-raised: #2a322f;
+  --scratchpad-text: #e7efeb;
+  --scratchpad-muted: #b3c4bd;
+  --scratchpad-border: #3a4742;
+}
+
+#mcp-shell {
+  width: min(100%, 780px);
+  margin-inline: auto;
+  padding: clamp(14px, 4vw, 36px) clamp(12px, 4vw, 30px);
+}
+
+.page-title { margin: 0 0 18px; font-size: clamp(22px, 4vw, 31px); line-height: 1.2; }
+#mcp-shell .toolbar { padding: 0 0 12px; }
+#mcp-shell main { padding: 14px 0 0; }
+#mcp-shell .capture, #mcp-shell .note { padding: 13px 16px; border-color: var(--sp-border-subtle); }
+#mcp-shell .note[data-pinned="true"] { border-left-color: var(--sp-accent); }
+#mcp-shell .capture { margin-bottom: 14px; }
+#mcp-shell .note-meta time { color: var(--sp-subtle); }
+#mcp-shell .note-actions { opacity: 1; }
+#mcp-shell .notes { gap: 10px; }
+#mcp-shell .toast { width: max-content; max-width: calc(100vw - 24px); left: auto; }
+.compact #mcp-shell .note { padding-block: 7px; }
+.compact #mcp-shell .notes { gap: 5px; }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灵感草稿本</title>
+  <!-- sp:styles -->
+</head>
+<body>
+  <section id="sp-diagnostic" role="alert" hidden>
+    <strong>草稿本遇到问题</strong>
+    <p id="sp-diagnostic-message"></p>
+    <button type="button" id="sp-diagnostic-dismiss">关闭提示</button>
+  </section>
+  <script>
+    (() => {
+      const banner = document.getElementById('sp-diagnostic');
+      const message = document.getElementById('sp-diagnostic-message');
+      const show = value => {
+        message.textContent = value?.message || String(value || '请重新打开面板。');
+        banner.hidden = false;
+      };
+      window.addEventListener('error', event => show(event.error || event.message));
+      window.addEventListener('unhandledrejection', event => show(event.reason));
+      document.getElementById('sp-diagnostic-dismiss').addEventListener('click', () => { banner.hidden = true; });
+    })();
+  </script>
+  <!-- sp:preload -->
+  <header class="toolbar">
+    <div class="toolbar-buttons">
+      <button type="button" class="view-button" id="view-trigger">
+        <span id="view-label">全部灵感</span><span class="count" id="view-count">0</span><span aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="tag-button" id="tag-trigger">
+        <span id="tag-label"># 标签</span><span aria-hidden="true">▾</span>
+      </button>
+      <button type="button" id="capture-trigger" aria-controls="capture" aria-expanded="true" aria-label="随手记" title="随手记">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M9 15l1-4 8-8 3 3-8 8z"/></svg>
+        <span>随手记</span>
+      </button>
+      <button type="button" class="more-button" id="more-trigger" aria-label="更多操作">⋯</button>
+    </div>
+    <div class="search-box">
+      <label class="sr-only" for="search">搜索灵感</label>
+      <span class="search-icon" aria-hidden="true"></span>
+      <input id="search" type="search" maxlength="200" placeholder="搜索灵感、标签或项目" autocomplete="off">
+      <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+    </div>
+  </header>
+  <main>
+    <section id="capture" class="capture" aria-labelledby="capture-label">
+      <div class="capture-heading">
+        <label id="capture-label" for="draft">随手记</label>
+        <span id="draft-status" class="draft-status" role="status">载入草稿…</span>
+      </div>
+      <textarea id="draft" rows="3" maxlength="50000" disabled
+        placeholder="记下灵光一现的想法… 支持 #标签，自动保存（Ctrl+Enter 存入列表）"></textarea>
+      <div id="draft-tags" class="chips" aria-label="快捷标签"></div>
+      <div class="capture-actions">
+        <button type="button" id="draft-clear" class="quiet" hidden>清空</button>
+        <button type="button" id="draft-send" class="quiet" hidden>直接发到对话</button>
+        <button type="button" id="draft-save" class="primary" aria-keyshortcuts="Control+Enter" disabled>
+          存入灵感 <kbd>Ctrl+Enter</kbd>
+        </button>
+      </div>
+    </section>
+    <section class="collection" aria-labelledby="list-heading">
+      <h1 class="sr-only" id="list-heading">灵感列表</h1>
+      <div id="notes" class="notes" aria-busy="true"><p class="loading" role="status">载入灵感…</p></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" hidden>
+    <span id="toast-message" role="status"></span>
+    <button type="button" id="toast-undo" hidden>撤销</button>
+  </div>
+  <!-- sp:app -->
+</body>
+</html>
